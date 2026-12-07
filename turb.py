@@ -9,6 +9,8 @@ des fonctions de structure.
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import os
+os.makedirs("output", exist_ok=True)  # figures and data are written here
 
 # ---------------------------------------------------------------- modele GOY
 N   = 22
@@ -175,6 +177,6 @@ axs[1].plot(ps, ps/3, "k--", lw=1.1, label=r"K41 : $\zeta_p=p/3$")
 axs[1].plot(ps, zSL, "-.", color=C2, lw=1.3, label="She-Leveque")
 axs[1].set_xlabel(r"$p$"); axs[1].set_ylabel(r"$\zeta_p/\zeta_3$")
 axs[1].legend(fontsize=8); axs[1].set_title("exposants anomaux",fontsize=9.5)
-fig.savefig("/home/claude/t_turb.pdf")
-np.savez("/home/claude/turb.npz", k=k, m2=m2, ps=ps, zet=zet, err=err, z3=z3)
+fig.savefig("output/t_turb.pdf")
+np.savez("output/turb.npz", k=k, m2=m2, ps=ps, zet=zet, err=err, z3=z3)
 print("\nfigure ecrite.")
